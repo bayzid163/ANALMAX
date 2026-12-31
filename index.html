@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>ANALMAX - Online Game Platform</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#090d18;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#101728;
+  border-bottom:1px solid #202c43;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#8b7cff;
+}
+.logo span{color:#fff}
+nav a{
+  color:#c5c9d8;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+.hero{
+  margin:28px auto;
+  width:90%;
+  padding:55px 25px;
+  border-radius:20px;
+  text-align:center;
+  background:linear-gradient(120deg,#201c55,#142c51,#111a32);
+  border:1px solid #35346e;
+}
+.hero h1{
+  font-size:clamp(34px,7vw,58px);
+  letter-spacing:3px;
+}
+.hero h1 span{color:#9a8cff}
+.hero p{
+  color:#c3c8dc;
+  margin:15px 0 25px;
+  line-height:1.6;
+}
+.search{
+  display:block;
+  width:min(500px,95%);
+  margin:auto;
+  padding:15px 18px;
+  border-radius:10px;
+  border:1px solid #394663;
+  background:#0b1221;
+  color:white;
+  outline:none;
+  font-size:15px;
+}
+main{
+  width:90%;
+  max-width:1200px;
+  margin:35px auto;
+}
+.section-title{
+  font-size:23px;
+  margin-bottom:20px;
+}
+.categories{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.categories button{
+  padding:10px 18px;
+  border-radius:20px;
+  border:1px solid #303c59;
+  background:#151f32;
+  color:#ddd;
+  cursor:pointer;
+}
+.categories button.active{
+  background:#725cff;
+  border-color:#725cff;
+  color:white;
+}
+.games{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.game-card{
+  overflow:hidden;
+  border-radius:15px;
+  background:#141e31;
+  border:1px solid #283653;
+  transition:.2s;
+}
+.game-card:hover{
+  transform:translateY(-5px);
+  border-color:#8877ff;
+}
+.game-art{
+  height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  background:linear-gradient(135deg,#27205a,#183d61);
+}
+.game-info{padding:17px}
+.game-info h3{font-size:19px}
+.game-info p{
+  color:#9faac2;
+  font-size:13px;
+  margin:9px 0 15px;
+}
+.game-info button{
+  width:100%;
+  padding:12px;
+  background:#725cff;
+  border:0;
+  border-radius:8px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.game-info button:disabled{
+  background:#343c50;
+  color:#b6bfd0;
+  cursor:not-allowed;
+}
+.empty{
+  color:#aab2c5;
+  text-align:center;
+  padding:30px;
+  display:none;
+}
+footer{
+  margin-top:60px;
+  padding:28px;
+  text-align:center;
+  background:#101728;
+  color:#8792aa;
+  font-size:13px;
+  line-height:2;
+}
+@media(max-width:550px){
+  header{padding:0 5%}
+  nav a{margin-left:10px;font-size:12px}
+  .logo{font-size:23px}
+  .hero{padding:40px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ANAL<span>MAX</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>WELCOME TO <span>ANALMAX</span></h1>
+  <p>Your world of online games.<br>
+  Discover and enjoy exciting games in one place.</p>
+  <input class="search" id="search"
+  type="search" placeholder="🔍 Search your favourite game...">
+</section>
+
+<main id="games">
+
+  <h2 class="section-title">Explore Games</h2>
+
+  <div class="categories">
+    <button class="active" onclick="filterGames('all',this)">All Games</button>
+    <button onclick="filterGames('arcade',this)">Arcade</button>
+    <button onclick="filterGames('puzzle',this)">Puzzle</button>
+    <button onclick="filterGames('action',this)">Action</button>
+  </div>
+
+  <div class="games" id="gameList">
+
+    <div class="game-card" data-category="arcade" data-name="AirRush">
+      <div class="game-art">✈️</div>
+      <div class="game-info">
+        <h3>AirRush</h3>
+        <p>Arcade · Coming Soon</p>
+        <button disabled>Coming Soon</button>
+      </div>
+    </div>
+
+    <div class="game-card" data-category="puzzle" data-name="Mayan Mahjong">
+      <div class="game-art">🧩</div>
+      <div class="game-info">
+        <h3>Mayan Mahjong</h3>
+        <p>Puzzle · Coming Soon</p>
+        <button disabled>Coming Soon</button>
+      </div>
+    </div>
+
+    <div class="game-card" data-category="action" data-name="Pixel Adventure">
+      <div class="game-art">🎮</div>
+      <div class="game-info">
+        <h3>Pixel Adventure</h3>
+        <p>Action · Coming Soon</p>
+        <button disabled>Coming Soon</button>
+      </div>
+    </div>
+
+    <div class="game-card" data-category="puzzle" data-name="Brain Puzzle">
+      <div class="game-art">🧠</div>
+      <div class="game-info">
+        <h3>Brain Puzzle</h3>
+        <p>Puzzle · Coming Soon</p>
+        <button disabled>Coming Soon</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="empty" id="empty">
+    No games found.
+  </div>
+
+</main>
+
+<footer>
+  <div class="logo">ANAL<span>MAX</span></div>
+  Your World of Games<br>
+  © 2026 ANALMAX. All Rights Reserved.
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.game-card');
+let currentCategory = 'all';
+
+function showGames(){
+  const search = document.getElementById('search').value.toLowerCase();
+  let count = 0;
+
+  cards.forEach(card=>{
+    const name = card.dataset.name.toLowerCase();
+    const category = card.dataset.category;
+
+    const matchName = name.includes(search);
+    const matchCategory =
+      currentCategory === 'all' || category === currentCategory;
+
+    const visible = matchName && matchCategory;
+    card.style.display = visible ? '' : 'none';
+
+    if(visible) count++;
+  });
+
+  document.getElementById('empty').style.display =
+    count ? 'none' : 'block';
+}
+
+function filterGames(category,button){
+  currentCategory = category;
+
+  document.querySelectorAll('.categories button')
+    .forEach(btn=>btn.classList.remove('active'));
+
+  button.classList.add('active');
+  showGames();
+}
+
+document.getElementById('search')
+  .addEventListener('input',showGames);
+</script>
+
+</body>
+</html>
