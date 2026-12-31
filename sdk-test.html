@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANALMAX SDK Test</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #090d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+h2 {
+  color: #9b8cff;
+  text-align: center;
+}
+
+.card {
+  background: #151b2b;
+  border: 1px solid #303950;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #795cff;
+  color: white;
+  font-size: 15px;
+}
+
+#log {
+  background: #080b12;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.status {
+  color: #ffcc66;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>ANALMAX SDK TEST</h2>
+
+<div class="card">
+  <h3>SDK Information</h3>
+  <p id="status" class="status">Checking...</p>
+  <p>Version: <b id="version">-</b></p>
+  <p>Player: <b id="player">-</b></p>
+</div>
+
+<div class="card">
+  <h3>SDK Functions</h3>
+
+  <button onclick="checkVersion()">Check Version</button>
+
+  <button onclick="checkPlayer()">Get Player</button>
+
+  <button onclick="checkBalance()">Get Balance</button>
+
+  <button onclick="saveScore()">Test Save Score</button>
+</div>
+
+<div class="card">
+  <h3>SDK Response</h3>
+  <div id="log">Waiting...</div>
+</div>
+
+</div>
+
+<script src="./sdk.js"></script>
+
+<script>
+
+const logBox = document.getElementById("log");
+
+function log(message) {
+  logBox.textContent =
+    new Date().toLocaleTimeString() +
+    " | " + message;
+}
+
+function checkSDK() {
+
+  if (window.ANALMAX) {
+    document.getElementById("status").textContent =
+      "SDK Loaded Successfully";
+
+    document.getElementById("version").textContent =
+      ANALMAX.getVersion();
+
+    log("ANALMAX SDK connected");
+  } else {
+    document.getElementById("status").textContent =
+      "SDK Not Found";
+
+    log("SDK loading failed");
+  }
+}
+
+function checkVersion() {
+  log("SDK Version: " + ANALMAX.getVersion());
+}
+
+function checkPlayer() {
+  const player = ANALMAX.getPlayer();
+
+  document.getElementById("player").textContent =
+    player === null ? "Not Connected" : JSON.stringify(player);
+
+  log("Player: " + JSON.stringify(player));
+}
+
+async function checkBalance() {
+  try {
+    const balance = await ANALMAX.getBalance();
+    log("Balance: " + balance);
+  } catch (error) {
+    log("Balance Error: " + error.message);
+  }
+}
+
+async function saveScore() {
+  try {
+    const result = await ANALMAX.saveScore(100);
+    log("Score Saved: " + JSON.stringify(result));
+  } catch (error) {
+    log("Score Error: " + error.message);
+  }
+}
+
+window.addEventListener("load", checkSDK);
+
+</script>
+
+</body>
+</html>
