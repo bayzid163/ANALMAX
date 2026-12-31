@@ -1,194 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d18">
 <title>ANALMAX - Game Player</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#090d18;color:white;font-family:Arial,sans-serif}
 header{
-  height:65px;background:#111a2c;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 5%;border-bottom:1px solid #293653
+ height:65px;background:#111a2c;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;border-bottom:1px solid #293653
 }
 .logo{font-size:23px;font-weight:900;color:#9384ff}
 .logo span{color:white}
 button{cursor:pointer}
 .back{
-  background:#202b43;color:white;border:1px solid #394663;
-  padding:10px 15px;border-radius:8px
+ background:#202b43;color:white;border:1px solid #394663;
+ padding:10px 15px;border-radius:8px
 }
 main{width:92%;max-width:1000px;margin:25px auto}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:18px;gap:10px
+}
 .heading h2{font-size:22px}
 #fullscreen{
-  background:#725cff;color:white;border:0;
-  border-radius:8px;padding:11px 15px
+ background:#725cff;color:white;border:0;
+ border-radius:8px;padding:11px 15px
 }
 .player{
-  background:#121c30;border:1px solid #303e5d;
-  border-radius:15px;overflow:hidden
+ background:#121c30;border:1px solid #303e5d;
+ border-radius:15px;overflow:hidden
 }
-.game-screen{
-  min-height:390px;background:#080e1b;
-  display:flex;align-items:center;justify-content:center;
-  padding:20px;text-align:center
+#gameFrame{
+ display:block;width:100%;height:600px;
+ border:0;background:#090d18
 }
-.demo{width:100%;max-width:520px}
-.demo h2{font-size:28px;margin-bottom:10px}
-.demo p{color:#aeb8cf;margin:12px 0}
-.stats{display:flex;justify-content:center;gap:25px;margin:22px}
-.stat{background:#19263e;padding:12px 20px;border-radius:10px}
-.stat strong{display:block;font-size:24px;color:#a99cff;margin-top:5px}
-#target{
-  width:90px;height:90px;border-radius:50%;
-  border:5px solid #bcb2ff;background:#725cff;
-  color:white;font-size:30px;display:none;
-  margin:20px auto;box-shadow:0 0 25px #725cff88
-}
-#start{
-  background:#725cff;color:white;border:0;
-  padding:14px 28px;border-radius:9px;font-size:16px
-}
-#message{min-height:24px;color:#c3baff}
 .player-footer{
-  padding:15px;color:#9ba7bd;font-size:13px;
-  display:flex;justify-content:space-between;gap:10px
+ padding:15px;color:#9ba7bd;font-size:13px;
+ display:flex;justify-content:space-between;gap:10px
 }
-.notice{color:#8793aa;font-size:13px;margin-top:18px;line-height:1.6}
+.notice{color:#8793aa;font-size:13px;margin-top:18px}
 @media(max-width:500px){
- .game-screen{min-height:350px}
+ #gameFrame{height:550px}
  .heading h2{font-size:18px}
- .stat{padding:10px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">ANAL<span>MAX</span></div>
-  <button class="back" onclick="location.href='index.html'">← Home</button>
+ <div class="logo">ANAL<span>MAX</span></div>
+ <button class="back" onclick="location.href='index.html'">← Home</button>
 </header>
 
 <main>
-  <div class="heading">
-    <h2 id="gameTitle">Game Player</h2>
-    <button id="fullscreen">⛶ Fullscreen</button>
+ <div class="heading">
+  <h2 id="gameTitle">Game Player</h2>
+  <button id="fullscreen">⛶ Fullscreen</button>
+ </div>
+
+ <section class="player" id="player">
+  <iframe
+   id="gameFrame"
+   title="ANALMAX Game"
+   allow="fullscreen"
+   allowfullscreen>
+  </iframe>
+
+  <div class="player-footer">
+   <span>ANALMAX Game Player</span>
+   <span id="gameID">Loading...</span>
   </div>
+ </section>
 
-  <section class="player" id="player">
-    <div class="game-screen" id="screen">
-      <div class="demo">
-        <h2>🎯 Tap Challenge</h2>
-        <p>20 secondsে যতবার সম্ভব গোল বোতামে ট্যাপ করো!</p>
-
-        <div class="stats">
-          <div class="stat">Score<strong id="score">0</strong></div>
-          <div class="stat">Time<strong id="time">20</strong></div>
-        </div>
-
-        <button id="start">Start Game</button>
-        <button id="target">●</button>
-        <p id="message">Ready to play?</p>
-      </div>
-    </div>
-
-    <div class="player-footer">
-      <span>ANALMAX Game Player</span>
-      <span>Demo Game</span>
-    </div>
-  </section>
-
-  <p class="notice">
-    This is the first working player demo.
-    More games can be connected to this player later.
-  </p>
+ <p class="notice">Powered by ANALMAX Game Platform</p>
 </main>
 
 <script>
-const params = new URLSearchParams(location.search);
-const game = params.get('game') || 'demo';
+const params=new URLSearchParams(location.search);
+const game=params.get('game')||'tap-challenge';
 
-const title = document.getElementById('gameTitle');
-const start = document.getElementById('start');
-const target = document.getElementById('target');
-const scoreText = document.getElementById('score');
-const timeText = document.getElementById('time');
-const message = document.getElementById('message');
-
-let score = 0;
-let time = 20;
-let timer = null;
-let playing = false;
-
-const games = {
-  demo: 'Tap Challenge'
+const games={
+ 'tap-challenge':{
+  title:'Tap Challenge',
+  file:'games/tap-challenge.html'
+ }
 };
 
+const title=document.getElementById('gameTitle');
+const frame=document.getElementById('gameFrame');
+const gameID=document.getElementById('gameID');
+const player=document.getElementById('player');
+
 if(games[game]){
-  title.textContent = games[game];
+ title.textContent=games[game].title;
+ gameID.textContent=game;
+ frame.src=games[game].file;
 }else{
-  title.textContent = 'Game Not Available';
-  document.querySelector('.demo').innerHTML =
-    '<h2>🎮 Coming Soon</h2><p>This game has not been added yet.</p>';
+ title.textContent='Game Not Available';
+ gameID.textContent='Not Found';
+ frame.remove();
+ document.querySelector('.player-footer').innerHTML=
+ '<span>This game is not available yet.</span>';
 }
-
-function moveTarget(){
-  target.style.transform =
-    'translate(' + (Math.random()*120-60) + 'px,' +
-    (Math.random()*35-15) + 'px)';
-}
-
-start.addEventListener('click',()=>{
-  if(playing || !games[game]) return;
-
-  score = 0;
-  time = 20;
-  playing = true;
-
-  scoreText.textContent = score;
-  timeText.textContent = time;
-  message.textContent = 'Tap the target!';
-  start.style.display = 'none';
-  target.style.display = 'inline-block';
-  moveTarget();
-
-  timer = setInterval(()=>{
-    time--;
-    timeText.textContent = time;
-
-    if(time <= 0){
-      clearInterval(timer);
-      playing = false;
-      target.style.display = 'none';
-      start.style.display = 'inline-block';
-      start.textContent = 'Play Again';
-      message.textContent = 'Game Over! Your score: ' + score;
-    }
-  },1000);
-});
-
-target.addEventListener('click',()=>{
-  if(!playing) return;
-  score++;
-  scoreText.textContent = score;
-  moveTarget();
-});
 
 document.getElementById('fullscreen').addEventListener('click',async()=>{
-  const player = document.getElementById('player');
-  try{
-    if(!document.fullscreenElement){
-      await player.requestFullscreen();
-    }else{
-      await document.exitFullscreen();
-    }
-  }catch(error){
-    message.textContent = 'Fullscreen is not supported here.';
+ try{
+  if(!document.fullscreenElement){
+   await player.requestFullscreen();
+  }else{
+   await document.exitFullscreen();
   }
+ }catch(e){
+  alert('Fullscreen is not supported.');
+ }
 });
 </script>
 </body>
