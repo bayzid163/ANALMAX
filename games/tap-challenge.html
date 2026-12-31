@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap Challenge - ANALMAX</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:white;
+ font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center;
+ min-height:100vh;padding:15px
+}
+.game{
+ width:100%;max-width:550px;
+ background:#111a2c;border:1px solid #303e5d;
+ border-radius:18px;padding:22px;text-align:center
+}
+h1{color:#a99cff}
+.stats{display:flex;justify-content:center;gap:15px;margin:22px}
+.stat{background:#202b43;padding:15px 25px;border-radius:12px}
+.stat strong{display:block;font-size:27px;color:#a99cff;margin-top:8px}
+#arena{
+ height:260px;background:#080e1b;border-radius:12px;
+ position:relative;overflow:hidden;margin:15px 0
+}
+#target{
+ position:absolute;width:65px;height:65px;border-radius:50%;
+ border:4px solid white;background:#725cff;color:white;
+ font-size:25px;display:none;touch-action:manipulation
+}
+button{cursor:pointer}
+#start{
+ background:#725cff;color:white;border:0;
+ border-radius:10px;padding:14px 30px;font-size:17px
+}
+#message{color:#bcb2ff;min-height:25px}
+</style>
+</head>
+<body>
+<div class="game">
+<h1>🎯 Tap Challenge</h1>
+<p>Tap the target as fast as you can!</p>
+
+<div class="stats">
+ <div class="stat">SCORE<strong id="score">0</strong></div>
+ <div class="stat">TIME<strong id="time">20</strong></div>
+ <div class="stat">BEST<strong id="best">0</strong></div>
+</div>
+
+<div id="arena">
+ <button id="target">●</button>
+</div>
+
+<button id="start">START GAME</button>
+<p id="message">Ready to play?</p>
+</div>
+
+<script>
+const arena=document.getElementById('arena');
+const target=document.getElementById('target');
+const start=document.getElementById('start');
+const scoreText=document.getElementById('score');
+const timeText=document.getElementById('time');
+const bestText=document.getElementById('best');
+const message=document.getElementById('message');
+
+let score=0,time=20,playing=false,timer=null;
+let best=Number(localStorage.getItem('tapBest')||0);
+bestText.textContent=best;
+
+function moveTarget(){
+ const maxX=arena.clientWidth-target.offsetWidth;
+ const maxY=arena.clientHeight-target.offsetHeight;
+ target.style.left=Math.random()*maxX+'px';
+ target.style.top=Math.random()*maxY+'px';
+}
+
+start.onclick=()=>{
+ if(playing)return;
+ score=0;time=20;playing=true;
+ scoreText.textContent=0;
+ timeText.textContent=20;
+ message.textContent='Tap the target!';
+ start.style.display='none';
+ target.style.display='block';
+ moveTarget();
+
+ timer=setInterval(()=>{
+  time--;
+  timeText.textContent=time;
+  if(time<=0)endGame();
+ },1000);
+};
+
+target.onclick=()=>{
+ if(!playing)return;
+ score++;
+ scoreText.textContent=score;
+ moveTarget();
+};
+
+function endGame(){
+ clearInterval(timer);
+ playing=false;
+ target.style.display='none';
+ start.style.display='inline-block';
+ start.textContent='PLAY AGAIN';
+ message.textContent='Game Over! Score: '+score;
+
+ if(score>best){
+  best=score;
+  localStorage.setItem('tapBest',best);
+  bestText.textContent=best;
+ }
+}
+</script>
+</body>
+</html>
